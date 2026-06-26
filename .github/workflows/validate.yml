@@ -1,0 +1,23 @@
+name: Validate takes
+
+on:
+  pull_request:
+    paths:
+      - 'takes/**'
+      - 'scripts/validate-takes.mjs'
+  push:
+    branches: [main]
+    paths:
+      - 'takes/**'
+      - 'scripts/validate-takes.mjs'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Validate take files
+        run: node scripts/validate-takes.mjs
