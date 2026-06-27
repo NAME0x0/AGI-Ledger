@@ -180,10 +180,17 @@ function Cosmos({
   const group = useRef<THREE.Group>(null);
   const sprites = useRef<(THREE.Sprite | null)[]>([]);
   const hovered = useRef<string | null>(null);
+  const [showLabels, setShowLabels] = useState(false);
+  const shownRef = useRef(false);
 
   useFrame((state) => {
     if (scroll.paused) return;
     const vis = smooth(0.5, 0.66, scroll.smoothed);
+    const labelsOn = vis > 0.15;
+    if (labelsOn !== shownRef.current) {
+      shownRef.current = labelsOn;
+      setShowLabels(labelsOn); // hide DOM labels outside the explore phase
+    }
     if (group.current) {
       group.current.visible = vis > 0.02;
       const t = state.clock.elapsedTime;
@@ -216,14 +223,16 @@ function Cosmos({
               <sphereGeometry args={[2.6, 12, 12]} />
               <meshBasicMaterial transparent opacity={0} depthWrite={false} />
             </mesh>
-            <Html position={[0, 3, 0]} center distanceFactor={22} style={{ pointerEvents: "auto" }}>
-              <button
-                onClick={() => onSelectCluster(key)}
-                className="whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.3em] text-muted/70 transition-colors hover:text-accent"
-              >
-                {present.factionName}
-              </button>
-            </Html>
+            {showLabels && (
+              <Html position={[0, 3, 0]} center distanceFactor={22} style={{ pointerEvents: "auto" }}>
+                <button
+                  onClick={() => onSelectCluster(key)}
+                  className="whitespace-nowrap rounded px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.25em] text-foreground/85 [text-shadow:0_1px_6px_rgba(0,0,0,0.95)] transition-colors hover:text-accent"
+                >
+                  {present.factionName}
+                </button>
+              </Html>
+            )}
           </group>
         );
       })}

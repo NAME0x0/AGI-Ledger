@@ -259,7 +259,7 @@ export function CinematicExperience({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelected(null)}
-            className="fixed inset-0 z-20 bg-black/40"
+            className="fixed inset-0 z-40 bg-black/55"
           />
         )}
         {star && (
@@ -269,7 +269,7 @@ export function CinematicExperience({
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: "100%", opacity: 0 }}
             transition={{ type: "spring", stiffness: 220, damping: 30 }}
-            className="fixed right-0 top-0 z-30 h-full w-full max-w-md overflow-y-auto border-l border-line bg-background/85 p-6 backdrop-blur-xl md:p-8"
+            className="fixed right-0 top-0 z-50 h-full w-full max-w-md overflow-y-auto border-l border-line bg-background/90 p-6 backdrop-blur-xl md:p-8"
           >
             <div className="flex items-center justify-between">
               <span className="font-mono text-xs text-muted">@{star.author}{star.created ? ` · ${star.created}` : ""}</span>
