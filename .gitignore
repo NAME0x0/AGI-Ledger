@@ -8,8 +8,10 @@ node_modules/
 dist/
 .vercel/
 *.log
+*.tsbuildinfo
 
 # Env / secrets
 .env
 .env.local
 .env.*.local
+.gstack/

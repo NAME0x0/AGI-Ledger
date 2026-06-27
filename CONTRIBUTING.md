@@ -23,7 +23,7 @@ take gets attributed to *you* on the permanent record.
 5. **Open a pull request.** A maintainer reviews it and merges.
 
 You don't add the bookkeeping fields (`id`, `created`, `version`, `faction`) — those are
-stamped for you at merge. See [`takes/EXAMPLE--oracle-not-agents.md`](takes/EXAMPLE--oracle-not-agents.md)
+stamped for you at merge. See [`takes/_EXAMPLE--oracle-not-agents.md`](takes/_EXAMPLE--oracle-not-agents.md)
 for a complete model.
 
 ---

@@ -34,6 +34,7 @@ takes/<github-username>--<slug>.md
 | `timeline` | enum | yes | |
 | `risk_percent` | integer 0–100 | no | your P(catastrophe); omit to skip |
 | `tags` | list | no | freeform |
+| `source` | url | no | link documenting a summarized / sourced position |
 
 ### Stamped automatically (don't add by hand)
 
@@ -58,7 +59,7 @@ Every enum also accepts `other` (explain in prose). `architecture` also accepts 
 | `substance` | `silicon` `brain-like-chips` `quantum` `bio-hybrid` `doesnt-matter` `other` |
 | `purpose` | `tool` `helper` `peer` `governor` `successor` `dont-build` `other` |
 | `control` | `open-to-all` `locked-down` `decentralized` `should-be-halted` `other` |
-| `timeline` | `before-2030` `2030s` `2040s-50s` `after-2060` `never` |
+| `timeline` | `before-2030` `2030s` `2040s-50s` `after-2060` `never` `unknown` |
 
 Plain-English meanings for each value: see [`GLOSSARY.md`](GLOSSARY.md).
 

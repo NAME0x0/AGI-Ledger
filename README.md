@@ -40,6 +40,9 @@ plain English inside [`takes/_TEMPLATE.md`](takes/_TEMPLATE.md). No jargon requi
 
 Don't know a term? See [`GLOSSARY.md`](GLOSSARY.md). Everything is in everyday language.
 
+Timeline also accepts `unknown`, `risk %` is optional, and sourced entries carry a
+`source:` link. The full machine-readable contract is in [`SCHEMA.md`](SCHEMA.md).
+
 ---
 
 ## The one rule that keeps slop out
@@ -57,7 +60,7 @@ No falsifier, no merge. This single rule does more for quality than any moderati
 2. Copy [`takes/_TEMPLATE.md`](takes/_TEMPLATE.md) to `takes/<your-github-username>--<slug>.md`.
 3. Fill it in, open a pull request. A human reviews and merges.
 
-See [`takes/EXAMPLE--oracle-not-agents.md`](takes/EXAMPLE--oracle-not-agents.md) for a
+See [`takes/_EXAMPLE--oracle-not-agents.md`](takes/_EXAMPLE--oracle-not-agents.md) for a
 complete, real example.
 
 A web form (no git, no YAML) is coming so anyone who understands the *topic* can
@@ -79,6 +82,48 @@ to a public **graveyard**. In git, nothing truly dies — and that's the point.
 Contributing takes a GitHub account and a pull request. That's on purpose. It isn't a
 wall to keep people out — it's the cost of putting your name on the permanent record.
 If you're here, you're on the record. That's the badge.
+
+---
+
+## The observatory (website)
+
+The Ledger renders as an interactive 3D **observatory of human belief**, built in `web/`.
+Each take becomes a star positioned in "belief-space"; like-minded takes form visible
+faction clusters. The scroll is a short film — a sculpted bust dissolves into the cosmos
+of beliefs — then you explore: click a star to read it, jump between clusters, follow a
+faction. Sourced takes link back to where the view was documented.
+
+**Stack:** Next.js (App Router) · React Three Fiber + drei + Three.js · Tailwind CSS v4 ·
+Lenis · Framer Motion. Tuned for 60fps: no postprocessing, adaptive DPR, a GPU-particle
+morph, cached layout reads, and a render loop that pauses outside the cinematic section.
+
+```bash
+cd web
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build
+```
+
+Deploy on Vercel with **Root Directory = `web/`** — content in `takes/` is read at build time.
+
+---
+
+## Seed data & sources
+
+The Ledger is seeded with ~20 positions from well-known figures in AI — Hinton, LeCun,
+Bengio, Hassabis, Amodei, Altman, Yudkowsky, Kurzweil, and others. These are **faithful
+summaries of publicly documented views, not verbatim quotes** — each carries a `source:`
+link in its frontmatter and on the site. Axes a person hasn't addressed use neutral values
+(`other` / `doesnt-matter` / `unknown`); `risk_percent` is filled only where they have
+stated a number.
+
+---
+
+## Credits
+
+- 3D head model: the *Lee Perry-Smith* head scan by
+  [Infinite Realities](https://ir-ltd.net/), licensed **CC-BY**. Given a marble treatment
+  in-engine. See [`web/public/models/ATTRIBUTION.md`](web/public/models/ATTRIBUTION.md).
 
 ---
 

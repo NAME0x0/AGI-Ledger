@@ -15,7 +15,7 @@ const ENUMS = {
   substance:    ['silicon', 'brain-like-chips', 'quantum', 'bio-hybrid', 'doesnt-matter', 'other'],
   purpose:      ['tool', 'helper', 'peer', 'governor', 'successor', 'dont-build', 'other'],
   control:      ['open-to-all', 'locked-down', 'decentralized', 'should-be-halted', 'other'],
-  timeline:     ['before-2030', '2030s', '2040s-50s', 'after-2060', 'never'],
+  timeline:     ['before-2030', '2030s', '2040s-50s', 'after-2060', 'never', 'unknown'],
 };
 const REQUIRED = ['title', 'author', 'form', 'architecture', 'substance', 'purpose', 'control', 'timeline'];
 const SECTIONS = ['My take', 'Why', 'What would change my mind'];
